@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARKET LAKAY</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f3f6fa;
+  color: #222;
+}
+header {
+  background: #0755b8;
+  color: white;
+  padding: 24px;
+  text-align: center;
+}
+header h1 { margin: 0; }
+main {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 15px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+input, select, textarea, button {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  background: #0755b8;
+  color: white;
+  border: 0;
+  font-weight: bold;
+}
+.product {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+}
+.product img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+small { color: #666; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>🇭🇹 MARKET LAKAY</h1>
+<p>Achte ak vann pi fasil ann Ayiti</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>📦 Pibliye yon pwodwi</h2>
+
+<form id="form">
+
+<input id="name"
+placeholder="Non pwodwi a" required>
+
+<input id="price"
+type="number"
+placeholder="Pri pwodwi a (Goud)" required>
+
+<select id="department" required>
+<option value="">Chwazi depatman</option>
+<option>Latibonit</option>
+<option>Sant</option>
+<option>Grandans</option>
+<option>Nò</option>
+<option>Nòdès</option>
+<option>Nòdwès</option>
+<option>Lwès</option>
+<option>Sid</option>
+<option>Sidès</option>
+<option>Nip</option>
+</select>
+
+<input id="commune"
+placeholder="Non komin nan" required>
+
+<textarea id="description"
+placeholder="Dekri pwodwi a"></textarea>
+
+<label>Foto pwodwi a (maksimòm 5)</label>
+
+<input id="photos"
+type="file"
+accept="image/*"
+multiple>
+
+<button type="submit">
+Pibliye pwodwi
+</button>
+
+</form>
+</section>
+
+<section class="card">
+<h2>🛍️ Pwodwi disponib</h2>
+<div id="products">
+Pa gen pwodwi pou kounye a.
+</div>
+</section>
+
+</main>
+
+<script>
+const form = document.getElementById("form");
+const products = document.getElementById("products");
+
+let items = JSON.parse(
+localStorage.getItem("marketItems") || "[]"
+);
+
+function showProducts() {
+products.innerHTML = "";
+
+if (!items.length) {
+products.textContent = "Pa gen pwodwi pou kounye a.";
+return;
+}
+
+items.forEach(p => {
+let div = document.createElement("div");
+div.className = "product";
+
+div.innerHTML = "<h3></h3><p></p><small></small>";
+
+div.querySelector("h3").textContent = p.name;
+div.querySelector("p").textContent = p.price + " Goud";
+div.querySelector("small").textContent =
+p.commune + ", " + p.department;
+
+products.appendChild(div);
+});
+}
+
+form.addEventListener("submit", e => {
+e.preventDefault();
+
+let files = [...document.getElementById("photos").files];
+
+if (files.length > 5) {
+alert("Ou pa ka mete plis pase 5 foto.");
+return;
+}
+
+let p = {
+name: document.getElementById("name").value,
+price: document.getElementById("price").value,
+department: document.getElementById("department").value,
+commune: document.getElementById("commune").value
+};
+
+items.unshift(p);
+
+localStorage.setItem(
+"marketItems",
+JSON.stringify(items)
+);
+
+showProducts();
+form.reset();
+
+alert("Pwodwi a anrejistre sou aparèy sa a!");
+});
+
+showProducts();
+</script>
+
+</body>
+</html>
